@@ -17,7 +17,7 @@ RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -q -pl services/${MODULE} -am 
  && java -Djarmode=tools -jar services/${MODULE}/target/${MODULE}-*.jar extract --layers --launcher --destination /app
 
 # Distroless: no shell, no package manager, runs as uid 65532.
-FROM gcr.io/distroless/java21-debian12:nonroot
+FROM gcr.io/distroless/java21-debian13:nonroot
 WORKDIR /app
 COPY --from=build /app/dependencies/ ./
 COPY --from=build /app/spring-boot-loader/ ./
