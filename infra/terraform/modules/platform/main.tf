@@ -303,7 +303,7 @@ locals {
   kafka_topic_arn = "${replace(module.data.kafka_cluster_arn, ":cluster/", ":topic/")}/bank.payments.*"
   # Customer notifications (loans, interest): only core-banking reads them, but the policy is shared
   kafka_notice_arn = "${replace(module.data.kafka_cluster_arn, ":cluster/", ":topic/")}/bank.customer.*"
-  kafka_group_arn = "${replace(module.data.kafka_cluster_arn, ":cluster/", ":group/")}/*"
+  kafka_group_arn  = "${replace(module.data.kafka_cluster_arn, ":cluster/", ":group/")}/*"
   common_env = {
     SPRING_PROFILES_ACTIVE = "aws"
     KAFKA_BOOTSTRAP        = module.data.kafka_bootstrap_brokers

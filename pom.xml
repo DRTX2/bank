@@ -6,7 +6,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.2</version>
+        <version>4.1.4</version>
         <relativePath/>
     </parent>
 
@@ -28,7 +28,7 @@
         <grpc.version>1.85.1</grpc.version>
         <!-- protobuf 4.x runtime (required by the OpenTelemetry OTLP exporter) is compatible with grpc-protobuf 1.85;
              protoc must never be newer than the runtime -->
-        <protobuf.version>4.34.0</protobuf.version>
+        <protobuf.version>4.36.2</protobuf.version>
         <springdoc.version>3.1.1</springdoc.version>
         <archunit.version>1.5.1</archunit.version>
         <msk-iam-auth.version>2.3.9</msk-iam-auth.version>
@@ -62,7 +62,19 @@
                 <!-- Transitive via kafka-clients; 1.10.x has an insecure temp-file CVE -->
                 <groupId>at.yawk.lz4</groupId>
                 <artifactId>lz4-java</artifactId>
-                <version>1.11.4</version>
+                <version>1.14.0</version>
+            </dependency>
+            <dependency>
+                <!-- Transitive via kafka-clients; before 1.1.10.9 malformed input can overflow a buffer -->
+                <groupId>org.xerial.snappy</groupId>
+                <artifactId>snappy-java</artifactId>
+                <version>1.1.10.13</version>
+            </dependency>
+            <dependency>
+                <!-- Transitive via gRPC; before 33.7.2 deserialization allocates without limit (CVE-2026-102554) -->
+                <groupId>com.google.guava</groupId>
+                <artifactId>guava</artifactId>
+                <version>33.8.0-android</version>
             </dependency>
             <dependency>
                 <groupId>software.amazon.msk</groupId>
@@ -83,7 +95,7 @@
                 <plugin>
                     <groupId>org.jacoco</groupId>
                     <artifactId>jacoco-maven-plugin</artifactId>
-                    <version>0.8.15</version>
+                    <version>0.8.16</version>
                 </plugin>
                 <plugin>
                     <groupId>org.cyclonedx</groupId>
