@@ -36,7 +36,7 @@ jobs:
             file: web/Dockerfile
             build-args: ''
     env:
-      IMAGE: ghcr.io/${{ github.repository_owner }}/kuntur-${{ matrix.service }}
+      IMAGE: ghcr.io/drtx2/kuntur-${{ matrix.service }} # registry names must be lowercase; the owner is DRTX2
       PUBLISH: ${{ github.event_name != 'pull_request' }}
     steps:
       - uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4

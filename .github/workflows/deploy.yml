@@ -52,7 +52,7 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           for svc in core-banking risk-engine; do
-            src="ghcr.io/${OWNER}/kuntur-${svc}:${VERSION}"
+            src="ghcr.io/${OWNER,,}/kuntur-${svc}:${VERSION}"
             # Only images built and signed by this repository's workflow can reach AWS.
             cosign verify "$src" \
               --certificate-identity-regexp "^https://github.com/${REPO}/.github/workflows/containers.yml@" \

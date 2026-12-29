@@ -6,7 +6,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.2</version>
+        <version>4.1.4</version>
         <relativePath/>
     </parent>
 
@@ -63,6 +63,18 @@
                 <groupId>at.yawk.lz4</groupId>
                 <artifactId>lz4-java</artifactId>
                 <version>1.14.0</version>
+            </dependency>
+            <dependency>
+                <!-- Transitive via kafka-clients; before 1.1.10.9 malformed input can overflow a buffer -->
+                <groupId>org.xerial.snappy</groupId>
+                <artifactId>snappy-java</artifactId>
+                <version>1.1.10.13</version>
+            </dependency>
+            <dependency>
+                <!-- Transitive via gRPC; before 33.7.2 deserialization allocates without limit (CVE-2026-102554) -->
+                <groupId>com.google.guava</groupId>
+                <artifactId>guava</artifactId>
+                <version>33.8.0-android</version>
             </dependency>
             <dependency>
                 <groupId>software.amazon.msk</groupId>
