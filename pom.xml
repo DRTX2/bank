@@ -62,7 +62,7 @@
                 <!-- Transitive via kafka-clients; 1.10.x has an insecure temp-file CVE -->
                 <groupId>at.yawk.lz4</groupId>
                 <artifactId>lz4-java</artifactId>
-                <version>1.17.0</version>
+                <version>1.17.1</version>
             </dependency>
             <dependency>
                 <!-- Transitive via kafka-clients; before 1.1.10.9 malformed input can overflow a buffer -->
